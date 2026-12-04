@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { PAYS } from '../../lib/pays'
 
 const inputStyle = {
   fontFamily: 'var(--font-ui)', fontSize: 16, padding: '13px 18px', borderRadius: 999,
   border: '2px solid var(--filet)', background: 'var(--brume)', color: 'var(--nuit)', outlineColor: 'var(--vert-pump)',
 }
+const selectStyle = { ...inputStyle, appearance: 'auto' }
 
 export default function DemoForm() {
   const [sent, setSent] = useState(false)
@@ -69,13 +71,22 @@ export default function DemoForm() {
                 </label>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, fontWeight: 600 }}>
                   Pays
-                  <input name="pays" required style={inputStyle} />
+                  <select name="pays" required defaultValue="" style={selectStyle}>
+                    <option value="" disabled>— Choisir —</option>
+                    {PAYS.map(p => <option key={p} value={p}>{p}</option>)}
+                  </select>
                 </label>
               </div>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, fontWeight: 600 }}>
-                Nombre de stations
-                <input name="nb" type="number" min="1" style={inputStyle} />
-              </label>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 14 }}>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, fontWeight: 600 }}>
+                  Ville
+                  <input name="ville" style={inputStyle} />
+                </label>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, fontWeight: 600 }}>
+                  Nombre de stations
+                  <input name="nb" type="number" min="1" style={inputStyle} />
+                </label>
+              </div>
               {err && <span style={{ color: 'var(--rouge-texte)', fontSize: 14, fontWeight: 600 }}>{err}</span>}
               <button type="submit" disabled={busy} className="btn-primary" style={{ marginTop: 6, background: 'var(--vert-pump)', color: 'var(--nuit)', border: 0, borderRadius: 999, padding: '16px 20px', fontWeight: 700, fontSize: 16, cursor: busy ? 'default' : 'pointer', opacity: busy ? 0.7 : 1 }}>
                 {busy ? 'Envoi…' : 'Demander ma démo'}
