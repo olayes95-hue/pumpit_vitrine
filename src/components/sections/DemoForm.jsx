@@ -68,10 +68,14 @@ export default function DemoForm() {
                   <input name="tel" type="tel" required style={inputStyle} />
                 </label>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, fontWeight: 600 }}>
-                  Nombre de stations
-                  <input name="nb" type="number" min="1" style={inputStyle} />
+                  Pays
+                  <input name="pays" required style={inputStyle} />
                 </label>
               </div>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, fontWeight: 600 }}>
+                Nombre de stations
+                <input name="nb" type="number" min="1" style={inputStyle} />
+              </label>
               {err && <span style={{ color: 'var(--rouge-texte)', fontSize: 14, fontWeight: 600 }}>{err}</span>}
               <button type="submit" disabled={busy} className="btn-primary" style={{ marginTop: 6, background: 'var(--vert-pump)', color: 'var(--nuit)', border: 0, borderRadius: 999, padding: '16px 20px', fontWeight: 700, fontSize: 16, cursor: busy ? 'default' : 'pointer', opacity: busy ? 0.7 : 1 }}>
                 {busy ? 'Envoi…' : 'Demander ma démo'}

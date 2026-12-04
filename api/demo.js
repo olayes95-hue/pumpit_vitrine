@@ -26,8 +26,28 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export default async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Méthode non autorisée' }) }
 
-  const { name, email, station, tel, nb } = req.body || {}
+  const { name, email, station, tel, nb, pays } = req.body || {}
   if (!name || !email || !station || !tel) return res.status(400).json({ error: 'Nom, e-mail, station et téléphone sont requis.' })
+
+  // Enregistrement dans la base de PumpIT Pro (clé anonyme publique, même principe que
+  // l'application elle-même — RLS n'autorise que l'insertion, jamais la lecture en retour)
+  // pour que l'équipe commerciale suive la demande (nouveau/contacté/converti/refusé) dans
+  // l'admin. Best-effort : si ça échoue, on logue mais on envoie quand même l'email ci-dessous,
+  // pour ne jamais perdre une demande à cause d'un souci réseau ou de configuration.
+  const pumpitUrl = process.env.PUMPIT_SUPABASE_URL
+  const pumpitKey = process.env.PUMPIT_SUPABASE_ANON_KEY
+  if (pumpitUrl && pumpitKey) {
+    try {
+      const r = await fetch(`${pumpitUrl}/rest/v1/demo_requests`, {
+        method: 'POST',
+        headers: { apikey: pumpitKey, authorization: `Bearer ${pumpitKey}`, 'content-type': 'application/json', prefer: 'return=minimal' },
+        body: JSON.stringify({ nom: name, email, telephone: tel, station, nb_stations: nb || '1', pays: pays || null }),
+      })
+      if (!r.ok) console.error('Échec enregistrement demo_requests', r.status, await r.text().catch(() => ''))
+    } catch (e) { console.error('Erreur réseau enregistrement demo_requests', e) }
+  } else {
+    console.error('PUMPIT_SUPABASE_URL ou PUMPIT_SUPABASE_ANON_KEY manquant — demande non enregistrée côté admin.')
+  }
 
   const apiKey = process.env.BREVO_API_KEY
   const recipient = process.env.DEMO_RECIPIENT_EMAIL
@@ -44,6 +64,7 @@ export default async function handler(req, res) {
       <tr><td style="padding:4px 12px 4px 0;color:#4A5E55">Station</td><td style="padding:4px 0;font-weight:600">${esc(station)}</td></tr>
       <tr><td style="padding:4px 12px 4px 0;color:#4A5E55">Téléphone</td><td style="padding:4px 0;font-weight:600">${esc(tel)}</td></tr>
       <tr><td style="padding:4px 12px 4px 0;color:#4A5E55">Nombre de stations</td><td style="padding:4px 0;font-weight:600">${esc(nb || '1')}</td></tr>
+      ${pays ? `<tr><td style="padding:4px 12px 4px 0;color:#4A5E55">Pays</td><td style="padding:4px 0;font-weight:600">${esc(pays)}</td></tr>` : ''}
     </table>`
 
   try {
