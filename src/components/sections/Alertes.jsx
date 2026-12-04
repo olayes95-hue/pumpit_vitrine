@@ -11,7 +11,7 @@ export default function Alertes() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 28, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 720 }}>
             <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--vert-pump)' }}>Alertes automatiques</span>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(36px, 4.4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(30px, 3.6vw, 46px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>
               On détecte les fuites d'argent dans votre station.
             </h2>
           </div>

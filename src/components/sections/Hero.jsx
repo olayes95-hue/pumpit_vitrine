@@ -10,7 +10,7 @@ export default function Hero() {
           <span style={{ alignSelf: 'flex-start', fontSize: 13, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--nuit)', background: 'var(--citron)', padding: '7px 14px', borderRadius: 999 }}>
             Logiciel de gestion de station-service
           </span>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(38px, 4.8vw, 62px)', letterSpacing: '-0.035em', lineHeight: 1.02, margin: 0, textWrap: 'balance' }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(32px, 4vw, 52px)', letterSpacing: '-0.035em', lineHeight: 1.02, margin: 0, textWrap: 'balance' }}>
             Pilotez votre station, <span style={{ color: 'var(--vert-pump)' }}>où que vous soyez.</span>
           </h1>
           <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sauge-claire)', margin: 0, maxWidth: '52ch' }}>

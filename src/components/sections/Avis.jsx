@@ -8,7 +8,7 @@ export default function Avis() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 40, alignItems: 'end' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--vert-texte)' }}>Ils nous font confiance</span>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(36px, 4.4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>Déjà en service, chaque jour.</h2>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(30px, 3.6vw, 46px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>Déjà en service, chaque jour.</h2>
         </div>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
           <div className="avis-stat" style={{ flex: 1, minWidth: 160, background: 'var(--nuit)', color: '#fff', borderRadius: 24, padding: 22, display: 'flex', flexDirection: 'column', gap: 4 }}>

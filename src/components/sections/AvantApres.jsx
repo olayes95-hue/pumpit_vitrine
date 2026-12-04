@@ -16,7 +16,7 @@ export default function AvantApres() {
     <section id="avant-apres" style={{ maxWidth: 1240, margin: '0 auto', padding: '40px 28px 110px', display: 'flex', flexDirection: 'column', gap: 36 }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 700 }}>
         <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--vert-texte)' }}>Pourquoi PumpIT</span>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(36px, 4.4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>Fini les cahiers, bonjour la visibilité.</h2>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(30px, 3.6vw, 46px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>Fini les cahiers, bonjour la visibilité.</h2>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 18 }}>
         <div style={{ background: '#fff', borderRadius: 32, padding: 34, display: 'flex', flexDirection: 'column', gap: 18 }}>

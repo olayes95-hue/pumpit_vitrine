@@ -55,7 +55,7 @@ export default function Tarifs() {
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '110px 28px', display: 'flex', flexDirection: 'column', gap: 36 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 680 }}>
           <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--vert-texte)' }}>Tarifs</span>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(36px, 4.4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>Une offre adaptée à votre station.</h2>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(30px, 3.6vw, 46px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>Une offre adaptée à votre station.</h2>
           <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--foret)', margin: 0 }}>Abonnement mensuel, sans engagement, payable par Mobile Money. Tarifs par station. Plusieurs stations : tarif réseau sur demande.</p>
         </div>
         {loading ? (

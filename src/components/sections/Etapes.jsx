@@ -13,7 +13,7 @@ export default function Etapes() {
       <div className="hide-mobile" style={{ minHeight: 460, borderRadius: 36, overflow: 'hidden' }}><img src={photoUrl(c?.photo_pompe, '/photos/pompe.jpg')} alt="Équipe PumpIT en station, ravitaillement en carburant" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 26, justifyContent: 'center' }}>
         <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--vert-texte)' }}>Démarrer</span>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(36px, 4.4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>Opérationnel en quelques jours.</h2>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(30px, 3.6vw, 46px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>Opérationnel en quelques jours.</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {ETAPES.map(e => (
             <div key={e.n} style={{ display: 'flex', gap: 18, alignItems: 'flex-start', background: e.dark ? 'var(--nuit)' : '#fff', color: e.dark ? '#fff' : 'var(--nuit)', borderRadius: 24, padding: '20px 22px' }}>

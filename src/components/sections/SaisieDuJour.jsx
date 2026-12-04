@@ -8,7 +8,7 @@ export default function SaisieDuJour() {
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '100px 28px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: 64, alignItems: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22, color: 'var(--nuit)' }}>
           <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Saisie du jour</span>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(38px, 4.6vw, 60px)', letterSpacing: '-0.03em', lineHeight: 1, margin: 0 }}>La saisie du chef de piste, en 3 moments.</h2>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(32px, 3.8vw, 50px)', letterSpacing: '-0.03em', lineHeight: 1, margin: 0 }}>La saisie du chef de piste, en 3 moments.</h2>
           <p style={{ fontSize: 19, lineHeight: 1.6, margin: 0, maxWidth: '44ch' }}>
             Matin : stock et compteurs. 16 h : ventes et compteurs. Soir : réceptions, dépenses et versements. Chaque index et chaque bordereau est photographié, et la direction voit tout en temps réel.
           </p>
