@@ -11,20 +11,44 @@ const PLANS = [
     items: ['1 station', 'Toutes les activités : carburant, lubrifiants, gaz, supérette et lavage', 'Tout le Pro', 'Gestion du stock supérette', 'Point financier mensuel'] },
 ]
 
+const fnum = (n) => Math.round(n).toLocaleString('fr-FR')
+const dateCourte = (iso) => {
+  if (!iso) return ''
+  const d = new Date(iso + 'T00:00:00')
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+}
+
 export default function Tarifs() {
   const offres = useOffres()
   const plans = offres?.length
-    ? offres.map(o => ({
-        name: o.label, price: Number(o.prix_mensuel).toLocaleString('fr-FR'), desc: o.description || '',
-        bg: o.mise_en_avant_vitrine ? 'var(--nuit)' : 'var(--brume)', fg: o.mise_en_avant_vitrine ? '#fff' : 'var(--nuit)',
-        badge: o.mise_en_avant_vitrine, lift: o.mise_en_avant_vitrine,
-        items: o.points_forts_vitrine?.length ? o.points_forts_vitrine : PLANS.find(p => p.name === o.label)?.items || [],
-        promo: o.promo_active ? {
-          label: o.promo_label || 'Offre spéciale',
-          mensuel: o.promo_mensuel != null ? Number(o.promo_mensuel).toLocaleString('fr-FR') : null,
-          annuel: o.promo_annuel != null ? Number(o.promo_annuel).toLocaleString('fr-FR') : null,
-        } : null,
-      }))
+    ? offres.map(o => {
+        const prixMensuel = Number(o.prix_mensuel)
+        let promo = null
+        if (o.promo_active && (o.promo_mensuel != null || o.promo_annuel != null)) {
+          const coutAnnuelNormal = prixMensuel * 12
+          promo = {
+            label: o.promo_label || 'Offre spéciale',
+            fin: dateCourte(o.promo_fin),
+            mensuel: o.promo_mensuel != null ? {
+              prix: fnum(o.promo_mensuel),
+              economie: fnum(prixMensuel - o.promo_mensuel),
+              pourcent: Math.round(100 * (prixMensuel - o.promo_mensuel) / prixMensuel),
+            } : null,
+            annuel: o.promo_annuel != null ? {
+              prix: fnum(o.promo_annuel),
+              economie: fnum(coutAnnuelNormal - o.promo_annuel),
+              pourcent: Math.round(100 * (coutAnnuelNormal - o.promo_annuel) / coutAnnuelNormal),
+            } : null,
+          }
+        }
+        return {
+          name: o.label, price: fnum(prixMensuel), desc: o.description || '',
+          bg: o.mise_en_avant_vitrine ? 'var(--nuit)' : 'var(--brume)', fg: o.mise_en_avant_vitrine ? '#fff' : 'var(--nuit)',
+          badge: o.mise_en_avant_vitrine, lift: o.mise_en_avant_vitrine,
+          items: o.points_forts_vitrine?.length ? o.points_forts_vitrine : PLANS.find(p => p.name === o.label)?.items || [],
+          promo,
+        }
+      })
     : PLANS
   return (
     <section id="tarifs" style={{ background: '#fff' }}>
@@ -36,22 +60,33 @@ export default function Tarifs() {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, alignItems: 'stretch' }}>
           {plans.map(p => (
-            <div key={p.name} style={{ background: p.bg, color: p.fg, borderRadius: 32, padding: 32, display: 'flex', flexDirection: 'column', gap: 18, transform: p.lift ? 'translateY(-12px)' : 'none' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+            <div key={p.name} style={{ position: 'relative', background: p.bg, color: p.fg, borderRadius: 32, padding: 32, display: 'flex', flexDirection: 'column', gap: 18, transform: p.lift ? 'translateY(-12px)' : 'none',
+              boxShadow: p.promo ? '0 0 0 3px var(--vert-pump)' : 'none' }}>
+              {p.promo && (
+                <div style={{ position: 'absolute', top: -14, left: 24, right: 24, display: 'flex', justifyContent: 'center' }}>
+                  <span style={{ fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', background: 'var(--vert-pump)', color: 'var(--nuit)', padding: '7px 16px', borderRadius: 999, whiteSpace: 'nowrap', boxShadow: '0 4px 14px rgba(0,0,0,.18)' }}>
+                    ⚡ {p.promo.label}
+                  </span>
+                </div>
+              )}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginTop: p.promo ? 10 : 0 }}>
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 30 }}>{p.name}</span>
                 {p.badge && <span style={{ fontSize: 12, fontWeight: 700, background: 'var(--citron)', color: 'var(--nuit)', padding: '5px 11px', borderRadius: 999 }}>Le plus choisi</span>}
               </div>
               <span style={{ fontSize: 15, lineHeight: 1.5, opacity: 0.85 }}>{p.desc}</span>
-              {p.promo && (
-                <span style={{ alignSelf: 'flex-start', fontSize: 12, fontWeight: 700, background: 'var(--vert-pump)', color: 'var(--nuit)', padding: '5px 11px', borderRadius: 999 }}>{p.promo.label}</span>
-              )}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {p.promo?.mensuel ? (
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: 17, opacity: 0.6, textDecoration: 'line-through' }}>{p.price} F</span>
-                    <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 40, letterSpacing: '-0.03em' }}>{p.promo.mensuel}</span>
-                    <span style={{ fontSize: 15, opacity: 0.8 }}>F / mois</span>
-                  </div>
+                  <>
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+                      <span style={{ fontSize: 18, opacity: 0.55, textDecoration: 'line-through' }}>{p.price} F</span>
+                      <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 42, letterSpacing: '-0.03em', color: 'var(--vert-pump)' }}>{p.promo.mensuel.prix}</span>
+                      <span style={{ fontSize: 15, opacity: 0.8 }}>F / mois</span>
+                    </div>
+                    <span style={{ alignSelf: 'flex-start', fontSize: 13, fontWeight: 700, background: 'rgba(63,214,129,0.16)', color: 'var(--vert-pump)', padding: '4px 10px', borderRadius: 999 }}>
+                      Vous économisez {p.promo.mensuel.economie} F / mois (-{p.promo.mensuel.pourcent}%)
+                    </span>
+                  </>
                 ) : (
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
                     <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 40, letterSpacing: '-0.03em' }}>{p.price}</span>
@@ -59,15 +94,24 @@ export default function Tarifs() {
                   </div>
                 )}
                 {p.promo?.annuel && (
-                  <span style={{ fontSize: 14, opacity: 0.85 }}>ou <b>{p.promo.annuel} F / an</b> ({p.promo.label.toLowerCase()})</span>
+                  <div style={{ marginTop: p.promo?.mensuel ? 4 : 0, padding: '12px 14px', borderRadius: 16, background: 'rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: 2 }}>
+                    <span style={{ fontSize: 14 }}>Ou <b style={{ fontSize: 17 }}>{p.promo.annuel.prix} F / an</b> payable en une fois</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--citron)' }}>Économisez {p.promo.annuel.economie} F sur l'année (-{p.promo.annuel.pourcent}%)</span>
+                  </div>
+                )}
+                {p.promo?.fin && (
+                  <span style={{ fontSize: 13, opacity: 0.75 }}>Offre valable jusqu'au {p.promo.fin}</span>
                 )}
               </div>
+
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
                 {p.items.map(it => (
                   <span key={it} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 15 }}><span style={{ color: 'var(--vert-pump)', fontWeight: 700 }}>✓</span>{it}</span>
                 ))}
               </div>
-              <a href="#demo" className="btn-primary" style={{ textAlign: 'center', background: 'var(--vert-pump)', color: 'var(--nuit)', fontWeight: 700, fontSize: 15, padding: '14px 20px', borderRadius: 999 }}>Demander une démo</a>
+              <a href="#demo" className="btn-primary" style={{ textAlign: 'center', background: 'var(--vert-pump)', color: 'var(--nuit)', fontWeight: 700, fontSize: 15, padding: '14px 20px', borderRadius: 999 }}>
+                {p.promo ? "J'en profite" : 'Demander une démo'}
+              </a>
             </div>
           ))}
         </div>
