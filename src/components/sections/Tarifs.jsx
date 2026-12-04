@@ -19,7 +19,7 @@ const dateCourte = (iso) => {
 }
 
 export default function Tarifs() {
-  const offres = useOffres()
+  const { offres, loading } = useOffres()
   const plans = offres?.length
     ? offres.map(o => {
         const prixMensuel = Number(o.prix_mensuel)
@@ -58,6 +58,22 @@ export default function Tarifs() {
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(36px, 4.4vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1.02, margin: 0 }}>Une offre adaptée à votre station.</h2>
           <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--foret)', margin: 0 }}>Abonnement mensuel, sans engagement, payable par Mobile Money. Tarifs par station. Plusieurs stations : tarif réseau sur demande.</p>
         </div>
+        {loading ? (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
+            <style>{'@keyframes pump-skel-pulse{0%,100%{opacity:.5}50%{opacity:1}}'}</style>
+            {[0, 1, 2].map(i => (
+              <div key={i} style={{ background: 'var(--brume)', borderRadius: 32, padding: 32, display: 'flex', flexDirection: 'column', gap: 18, animation: 'pump-skel-pulse 1.4s ease-in-out infinite', animationDelay: `${i * 0.12}s` }}>
+                <div style={{ width: '55%', height: 26, borderRadius: 8, background: 'var(--filet)' }} />
+                <div style={{ width: '85%', height: 15, borderRadius: 6, background: 'var(--filet)' }} />
+                <div style={{ width: '45%', height: 38, borderRadius: 8, background: 'var(--filet)' }} />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
+                  {[0, 1, 2, 3].map(j => <div key={j} style={{ width: `${80 - j * 8}%`, height: 14, borderRadius: 6, background: 'var(--filet)' }} />)}
+                </div>
+                <div style={{ height: 48, borderRadius: 999, background: 'var(--filet)' }} />
+              </div>
+            ))}
+          </div>
+        ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, alignItems: 'stretch' }}>
           {plans.map(p => (
             <div key={p.name} style={{ position: 'relative', background: p.bg, color: p.fg, borderRadius: 32, padding: 32, display: 'flex', flexDirection: 'column', gap: 18, transform: p.lift ? 'translateY(-12px)' : 'none',
@@ -115,6 +131,7 @@ export default function Tarifs() {
             </div>
           ))}
         </div>
+        )}
       </div>
     </section>
   )
