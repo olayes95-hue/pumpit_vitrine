@@ -1,4 +1,5 @@
 import { useOffres } from '../../lib/offres.jsx'
+import { usePays } from '../../lib/pays.jsx'
 
 // Repli si la base n'est pas joignable ou ne renvoie rien (voir lib/offres.jsx) — le site
 // ne doit jamais dépendre de cette donnée pour fonctionner.
@@ -20,6 +21,8 @@ const dateCourte = (iso) => {
 
 export default function Tarifs() {
   const { offres, loading } = useOffres()
+  const { pays } = usePays()
+  const devise = pays?.devise_symbole || 'F'
   const plans = offres?.length
     ? offres.map(o => {
         const prixMensuel = Number(o.prix_mensuel)
@@ -95,9 +98,9 @@ export default function Tarifs() {
                 {p.promo?.mensuel ? (
                   <>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: 18, opacity: 0.55, textDecoration: 'line-through' }}>{p.price} F</span>
+                      <span style={{ fontSize: 18, opacity: 0.55, textDecoration: 'line-through' }}>{p.price} {devise}</span>
                       <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 42, letterSpacing: '-0.03em', color: 'var(--vert-pump)' }}>{p.promo.mensuel.prix}</span>
-                      <span style={{ fontSize: 15, opacity: 0.8 }}>F / mois</span>
+                      <span style={{ fontSize: 15, opacity: 0.8 }}>{devise} / mois</span>
                     </div>
                     <span style={{ alignSelf: 'flex-start', fontSize: 13, fontWeight: 700, background: 'rgba(63,214,129,0.16)', color: 'var(--vert-pump)', padding: '4px 10px', borderRadius: 999 }}>
                       Vous économisez {p.promo.mensuel.economie} F / mois (-{p.promo.mensuel.pourcent}%)
@@ -106,13 +109,13 @@ export default function Tarifs() {
                 ) : (
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
                     <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 40, letterSpacing: '-0.03em' }}>{p.price}</span>
-                    <span style={{ fontSize: 15, opacity: 0.8 }}>F / mois</span>
+                    <span style={{ fontSize: 15, opacity: 0.8 }}>{devise} / mois</span>
                   </div>
                 )}
                 {p.promo?.annuel && (
                   <div style={{ marginTop: p.promo?.mensuel ? 4 : 0, padding: '12px 14px', borderRadius: 16, background: 'rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <span style={{ fontSize: 14 }}>Ou <b style={{ fontSize: 17 }}>{p.promo.annuel.prix} F / an</b> payable en une fois</span>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--citron)' }}>Économisez {p.promo.annuel.economie} F sur l'année (-{p.promo.annuel.pourcent}%)</span>
+                    <span style={{ fontSize: 14 }}>Ou <b style={{ fontSize: 17 }}>{p.promo.annuel.prix} {devise} / an</b> payable en une fois</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--citron)' }}>Économisez {p.promo.annuel.economie} {devise} sur l'année (-{p.promo.annuel.pourcent}%)</span>
                   </div>
                 )}
                 {p.promo?.fin && (

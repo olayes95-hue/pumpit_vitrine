@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { PAYS } from '../../lib/pays'
+import { PAYS } from '../../lib/paysMonde'
+import { usePays } from '../../lib/pays.jsx'
 
 const inputStyle = {
   fontFamily: 'var(--font-ui)', fontSize: 16, padding: '13px 18px', borderRadius: 999,
@@ -8,6 +9,7 @@ const inputStyle = {
 const selectStyle = { ...inputStyle, appearance: 'auto' }
 
 export default function DemoForm() {
+  const { paysActifs } = usePays()
   const [sent, setSent] = useState(false)
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
@@ -17,6 +19,11 @@ export default function DemoForm() {
     e.preventDefault()
     setErr('')
     const data = Object.fromEntries(new FormData(e.target))
+    // Le champ "pays" reste du texte libre (le formulaire doit pouvoir recevoir une
+    // demande de n'importe quel pays, pas seulement ceux déjà actifs) — on ajoute juste
+    // le code quand il correspond à un pays actif connu, utile aux lots suivants.
+    const paysActif = paysActifs.find(p => p.nom === data.pays)
+    if (paysActif) data.pays_code = paysActif.code
     setBusy(true)
     try {
       const resp = await fetch('/api/demo', {

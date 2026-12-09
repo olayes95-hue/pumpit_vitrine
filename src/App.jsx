@@ -5,18 +5,21 @@ import Confidentialite from './pages/Confidentialite.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import { ContenuProvider } from './lib/contenu.jsx'
 import { OffresProvider } from './lib/offres.jsx'
+import { PaysProvider } from './lib/pays.jsx'
 
 export default function App() {
   return (
-    <ContenuProvider>
-      <OffresProvider>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/mentions-legales" element={<MentionsLegales />} />
-          <Route path="/confidentialite" element={<Confidentialite />} />
-        </Routes>
-      </OffresProvider>
-    </ContenuProvider>
+    <PaysProvider>
+      <ContenuProvider>
+        <OffresProvider>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/confidentialite" element={<Confidentialite />} />
+          </Routes>
+        </OffresProvider>
+      </ContenuProvider>
+    </PaysProvider>
   )
 }

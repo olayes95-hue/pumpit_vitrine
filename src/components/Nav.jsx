@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { usePays } from '../lib/pays.jsx'
 
 const LINKS = [
   ['#produit', 'Produit'],
@@ -9,6 +10,20 @@ const LINKS = [
   ['#tarifs', 'Tarifs'],
   ['#faq', 'FAQ'],
 ]
+
+// N'apparaît qu'à partir d'un 2e pays actif — avec un seul pays (Bénin) aujourd'hui,
+// un sélecteur à une seule option n'apporterait rien. Prêt à apparaître dès qu'un
+// deuxième pays passe "actif" côté back-office, sans redéploiement du site.
+function SelecteurPays() {
+  const { paysActifs, pays, setPaysCode } = usePays()
+  if (paysActifs.length < 2) return null
+  return (
+    <select value={pays?.code || ''} onChange={e => setPaysCode(e.target.value)} aria-label="Pays"
+      style={{ background: 'var(--nuit-2)', color: '#fff', border: 0, borderRadius: 999, padding: '9px 14px', fontSize: 15, fontWeight: 500, cursor: 'pointer' }}>
+      {paysActifs.map(p => <option key={p.code} value={p.code}>{p.nom}</option>)}
+    </select>
+  )
+}
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
@@ -21,6 +36,7 @@ export default function Nav() {
             <a key={href} href={href} className="nav-link" style={{ color: 'var(--sauge-claire)', fontWeight: 500, fontSize: 15, padding: '9px 14px', borderRadius: 999 }}>{label}</a>
           ))}
           <a href="#demo" className="btn-primary" style={{ background: 'var(--vert-pump)', color: 'var(--nuit)', fontWeight: 700, fontSize: 15, padding: '10px 20px', borderRadius: 999, marginLeft: 8 }}>Demander une démo</a>
+          <SelecteurPays />
         </div>
         <button className="nav-burger" onClick={() => setOpen(o => !o)} aria-label="Menu" aria-expanded={open}
           style={{ display: 'none', width: 44, height: 44, borderRadius: 999, border: 0, background: 'var(--nuit-2)', color: '#fff', fontSize: 18, cursor: 'pointer', alignItems: 'center', justifyContent: 'center' }}>

@@ -26,7 +26,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export default async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Méthode non autorisée' }) }
 
-  const { name, email, station, tel, nb, pays, ville } = req.body || {}
+  const { name, email, station, tel, nb, pays, pays_code, ville } = req.body || {}
   if (!name || !email || !station || !tel) return res.status(400).json({ error: 'Nom, e-mail, station et téléphone sont requis.' })
 
   // Enregistrement dans la base de PumpIT Pro (clé anonyme publique, même principe que
@@ -41,7 +41,7 @@ export default async function handler(req, res) {
       const r = await fetch(`${pumpitUrl}/rest/v1/demo_requests`, {
         method: 'POST',
         headers: { apikey: pumpitKey, authorization: `Bearer ${pumpitKey}`, 'content-type': 'application/json', prefer: 'return=minimal' },
-        body: JSON.stringify({ nom: name, email, telephone: tel, station, nb_stations: nb || '1', pays: pays || null, ville: ville || null }),
+        body: JSON.stringify({ nom: name, email, telephone: tel, station, nb_stations: nb || '1', pays: pays || null, pays_code: pays_code || null, ville: ville || null }),
       })
       if (!r.ok) console.error('Échec enregistrement demo_requests', r.status, await r.text().catch(() => ''))
     } catch (e) { console.error('Erreur réseau enregistrement demo_requests', e) }
