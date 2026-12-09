@@ -5,17 +5,21 @@
 // commitée) — le site ne doit jamais dépendre de cette donnée pour fonctionner.
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase, vitrinePhotoUrl } from './supabase'
+import { usePays } from './pays.jsx'
 
 const ContenuContext = createContext(null)
 
 export function ContenuProvider({ children }) {
+  const { pays, loading: paysLoading } = usePays()
   const [c, setC] = useState(null)
   useEffect(() => {
     if (!supabase) return
-    supabase.from('vitrine_contenu').select('*').eq('id', 1).maybeSingle()
+    if (paysLoading) return
+    if (!pays?.code) { setC({}); return }
+    supabase.from('vitrine_contenu').select('*').eq('pays_code', pays.code).maybeSingle()
       .then(({ data }) => setC(data || {}))
       .catch(() => {})
-  }, [])
+  }, [pays?.code, paysLoading])
   return <ContenuContext.Provider value={c}>{children}</ContenuContext.Provider>
 }
 

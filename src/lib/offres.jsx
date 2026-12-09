@@ -12,19 +12,28 @@
 // les anciennes données.
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from './supabase'
+import { usePays } from './pays.jsx'
 
 const OffresContext = createContext({ offres: null, loading: true })
 
 export function OffresProvider({ children }) {
+  const { pays, loading: paysLoading } = usePays()
   const [offres, setOffres] = useState(null)
   const [loading, setLoading] = useState(true)
   useEffect(() => {
+    // Tant que PaysProvider n'a pas fini sa propre requête, on ne sait pas encore quel
+    // pays demander — on attend. S'il a fini et n'a toujours pas de pays.code (base
+    // injoignable, ou aucun pays actif), on abandonne proprement : offres reste null,
+    // Tarifs.jsx retombe sur sa liste figée, comme avant ce lot.
     if (!supabase) { setLoading(false); return }
-    supabase.from('v_formules_publiques').select('*').order('ordre')
+    if (paysLoading) return
+    if (!pays?.code) { setLoading(false); return }
+    setLoading(true)
+    supabase.from('v_formules_publiques').select('*').eq('pays_code', pays.code).order('ordre')
       .then(({ data }) => { if (data?.length) setOffres(data) })
       .catch(() => {})
       .finally(() => setLoading(false))
-  }, [])
+  }, [pays?.code, paysLoading])
   return <OffresContext.Provider value={{ offres, loading }}>{children}</OffresContext.Provider>
 }
 
