@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import Footer from './Footer.jsx'
+import Logo from './Logo.jsx'
 
 export default function LegalLayout({ title, updated, children }) {
   return (
     <>
       <nav style={{ background: 'var(--nuit)', padding: '16px 28px' }}>
         <div style={{ maxWidth: 820, margin: '0 auto' }}>
-          <Link to="/" aria-label="PumpIT, accueil"><img src="/logo/pumpit-logo-inverse.png" alt="PumpIT" className="wordmark" /></Link>
+          <Link to="/" aria-label="PumpIT, accueil"><Logo variant="inverse" className="wordmark" /></Link>
         </div>
       </nav>
       <main style={{ maxWidth: 820, margin: '0 auto', padding: '64px 28px 100px' }}>

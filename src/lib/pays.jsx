@@ -8,6 +8,7 @@
 // le choix précédent du visiteur (localStorage), sinon le premier pays actif.
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { supabase } from './supabase'
+import { appliquerTheme } from './theme'
 
 const PaysContext = createContext({ paysActifs: [], pays: null, loading: true, setPaysCode: () => {} })
 const STORAGE_KEY = 'pumpit_pays_code'
@@ -50,6 +51,9 @@ export function PaysProvider({ children }) {
   }
 
   const pays = useMemo(() => paysActifs.find(p => p.code === paysCode) || null, [paysActifs, paysCode])
+
+  // Image de marque par pays (Lot 9) : couleurs de base du pays sélectionné.
+  useEffect(() => { appliquerTheme(pays) }, [pays])
 
   return <PaysContext.Provider value={{ paysActifs, pays, loading, setPaysCode }}>{children}</PaysContext.Provider>
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { usePays } from '../lib/pays.jsx'
+import Logo from './Logo.jsx'
 
 const LINKS = [
   ['#produit', 'Produit'],
@@ -30,7 +31,7 @@ export default function Nav() {
   return (
     <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, background: 'rgba(11,31,23,0.96)', backdropFilter: 'blur(10px)', boxShadow: '0 6px 20px -12px rgba(0,0,0,0.5)' }}>
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '12px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
-        <a href="#top" aria-label="PumpIT, accueil"><img src="/logo/pumpit-logo-inverse.png" alt="PumpIT" className="wordmark" /></a>
+        <a href="#top" aria-label="PumpIT, accueil"><Logo variant="inverse" className="wordmark" /></a>
         <div className="nav-links" style={{ display: 'flex', gap: 4, alignItems: 'center', flexWrap: 'wrap' }}>
           {LINKS.map(([href, label]) => (
             <a key={href} href={href} className="nav-link" style={{ color: 'var(--sauge-claire)', fontWeight: 500, fontSize: 15, padding: '9px 14px', borderRadius: 999 }}>{label}</a>
