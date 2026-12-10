@@ -1,4 +1,5 @@
 import { useContenu } from '../lib/contenu.jsx'
+import Logo from './Logo.jsx'
 
 export default function Footer() {
   const c = useContenu()
@@ -6,7 +7,7 @@ export default function Footer() {
     <footer style={{ background: 'var(--nuit)', borderTop: '1px solid var(--nuit-2)' }}>
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '40px 28px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 28, color: 'var(--sauge)', fontSize: 14 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <img src="/logo/pumpit-logo-inverse.png" alt="PumpIT" style={{ height: 20, width: 'auto', alignSelf: 'flex-start' }} />
+          <Logo variant="inverse" style={{ height: 20, width: 'auto', alignSelf: 'flex-start' }} />
           <span>Pilotez votre station, où que vous soyez.</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

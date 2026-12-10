@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { PAYS } from '../../lib/paysMonde'
 import { usePays } from '../../lib/pays.jsx'
+import Logo from '../Logo.jsx'
 
 const inputStyle = {
   fontFamily: 'var(--font-ui)', fontSize: 16, padding: '13px 18px', borderRadius: 999,
@@ -43,7 +44,7 @@ export default function DemoForm() {
     <section id="demo" style={{ background: 'var(--nuit)', color: '#fff' }}>
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '110px 28px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 64, alignItems: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <img src="/logo/pumpit-logo-inverse.png" alt="PumpIT" style={{ height: 'clamp(48px, 9vw, 96px)', width: 'auto', alignSelf: 'flex-start' }} />
+          <Logo variant="inverse" style={{ height: 'clamp(48px, 9vw, 96px)', width: 'auto', alignSelf: 'flex-start' }} />
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(26px, 3vw, 38px)', letterSpacing: '-0.02em', lineHeight: 1.1, margin: 0 }}>Voyez PumpIT sur votre propre station.</h2>
           <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--sauge-claire)', margin: 0, maxWidth: '40ch' }}>Démo gratuite de 30 minutes, en station ou en visio. Nous vous rappelons sous 24 h.</p>
         </div>

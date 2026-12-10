@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import Logo from '../Logo.jsx'
 
 const ACTIVITES = [
   { name: 'Carburants', color: 'var(--act-carburants)', tint: 'var(--act-carburants-fond)',
@@ -70,7 +71,7 @@ export default function ProduitDemo() {
       <div style={{ background: 'var(--nuit)', borderRadius: 36, padding: 14, boxShadow: '0 50px 90px -40px rgba(11,31,23,0.55)' }}>
         <div className="demo-grid" style={{ background: 'var(--brume)', borderRadius: 26, overflow: 'hidden', display: 'grid' }}>
           <div className="hide-mobile" style={{ background: '#fff', padding: '22px 16px', display: 'flex', flexDirection: 'column', gap: 6, borderRight: '1px solid var(--gris-fond)' }}>
-            <img src="/logo/pumpit-logo-principal.png" alt="PumpIT" style={{ height: 20, width: 'auto', padding: '0 10px 14px' }} />
+            <Logo variant="principal" style={{ height: 20, width: 'auto', padding: '0 10px 14px' }} />
             {ACTIVITES.map((t, i) => (
               <button key={t.name} className="side-tab" onClick={() => setTab(i)} style={{
                 display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 14, border: 0,

@@ -1,4 +1,5 @@
 import { useContenu, photoUrl } from '../../lib/contenu.jsx'
+import Logo from '../Logo.jsx'
 
 export default function SaisieDuJour() {
   const c = useContenu()
@@ -33,7 +34,7 @@ export default function SaisieDuJour() {
           <div className="phone-frame" style={{ position: 'relative', width: 280, background: 'var(--nuit)', borderRadius: 44, padding: 12, boxShadow: '0 40px 70px -30px rgba(11,31,23,0.7)', alignSelf: 'flex-start' }}>
             <div style={{ background: 'var(--brume)', borderRadius: 34, padding: '22px 16px', display: 'flex', flexDirection: 'column', gap: 10, minHeight: 500 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <img src="/logo/pumpit-logo-principal.png" alt="PumpIT" style={{ height: 16, width: 'auto' }} />
+                <Logo variant="principal" style={{ height: 16, width: 'auto' }} />
                 <span style={{ fontSize: 12, color: 'var(--ardoise)' }}>19:05</span>
               </div>
               <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, marginTop: 4 }}>Saisie du jour</span>
